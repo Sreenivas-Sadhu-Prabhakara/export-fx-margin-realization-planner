@@ -205,3 +205,33 @@ func TestFailedWriteChangesNothing(t *testing.T) {
 		t.Fatalf("a failed save left %q in memory", name())
 	}
 }
+
+// Guards for three interface defects found in review, each first seen in a real
+// browser at 390px: a page left open overnight kept judging as of the day it was
+// opened (a receipt dated today then read as not received); an error scrolled
+// under the sticky topbar, hiding the field it names; and the margin columns
+// carried no currency.
+func TestInterfaceReviewFixes(t *testing.T) {
+	read := func(name string) string {
+		raw, err := webFiles.ReadFile("web/assets/" + name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return string(raw)
+	}
+	js, css := read("app.js"), read("app.css")
+	for _, want := range []string{
+		`var asOf = asOfPicked ? val("asof") : "";`,
+		`if (!asOfPicked) byId("asof").value = s.today;`,
+		`"Margin, no cover (" + p.home + ")"`,
+		`"Margin with cover (" + p.home + ")"`,
+		`"Cover vs spot (" + p.home + ")"`,
+	} {
+		if !strings.Contains(js, want) {
+			t.Errorf("app.js lost %s", want)
+		}
+	}
+	if !strings.Contains(css, "scroll-margin-top") {
+		t.Error("app.css: .flash no longer clears the sticky topbar")
+	}
+}

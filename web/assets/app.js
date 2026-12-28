@@ -41,6 +41,8 @@
   }
 
   var state = null;
+  // true only when the user picked another day: a page left open overnight must not keep judging as of yesterday
+  var asOfPicked = false;
 
   /* ---------- tabs ---------- */
   var tabs = Array.prototype.slice.call(document.querySelectorAll("[data-tab]"));
@@ -56,10 +58,10 @@
 
   /* ---------- state ---------- */
   function load() {
-    var asOf = val("asof");
+    var asOf = asOfPicked ? val("asof") : "";
     return api("GET", "api/state" + (asOf ? "?asOf=" + encodeURIComponent(asOf) : "")).then(function (s) {
       state = s;
-      if (!val("asof")) byId("asof").value = s.today;
+      if (!asOfPicked) byId("asof").value = s.today;
       byId("market").value = s.settings.market;
       byId("resident").checked = !!s.settings.residentIndividual;
       byId("business").value = s.settings.business || "";
@@ -110,8 +112,8 @@
     wrap.setAttribute("tabindex", "0");
     var table = el("table", "breakdown stack plan");
     var thead = el("thead"), hr = el("tr");
-    var cols = ["Spot rate", "Revenue (" + p.home + ")", "Cost (" + p.home + ")", "Margin, no cover", "Margin %"];
-    if (p.hasCover) cols.push("Margin with cover", "Cover vs spot");
+    var cols = ["Spot rate (" + p.home + " per " + p.invoice + ")", "Revenue (" + p.home + ")", "Cost (" + p.home + ")", "Margin, no cover (" + p.home + ")", "Margin %"];
+    if (p.hasCover) cols.push("Margin with cover (" + p.home + ")", "Cover vs spot (" + p.home + ")");
     cols.forEach(function (c, i) { hr.appendChild(el("th", i ? "num" : "", c)); });
     thead.appendChild(hr);
     table.appendChild(thead);
@@ -366,7 +368,11 @@
     clear(byId("plan-body")); // a table worked in the old home currency no longer applies
     saveSettings("New shipments and the margin planner now use " + (val("market") === "PH" ? "PHP" : "INR") + ". Shipments already entered keep the market they were recorded under.");
   });
-  byId("asof").addEventListener("change", load);
+  byId("asof").addEventListener("change", function () {
+    asOfPicked = val("asof") !== "" && (!state || val("asof") !== state.today);
+    load();
+  });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) load(); });
 
   load();
 })();
