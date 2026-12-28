@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Export FX Margin &amp; Realisation Planner · Open MSME</title>
+<meta name="description" content="A free, offline tool for small exporters in India and the Philippines: see an export margin across a range of exchange rates, the breakeven rate and what a forward cover gains or costs, and track each shipment's deadline for realising the export money.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Export FX Planner <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Exporters · India and the Philippines</p>
+    <h1>Export FX margin and realisation planner</h1>
+    <p class="lede">A thin export margin quoted in dollars can vanish when the rupee or peso moves, and the money has to come in by a deadline. This tool shows your margin across a range of exchange rates, where it breaks even, and what a simple forward cover gains or costs. It also tracks the realisation deadline of every shipment.</p>
+    <div class="who">
+      <span class="pill">Small exporters pricing in foreign currency</span>
+      <span class="pill reg">FEMA 23(R)/2026-RB · BSP FX Manual</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <div class="featgrid">
+      <div class="feat"><h3>Margin across rates</h3><p>Type the price, your costs in your own currency and any costs you pay in the invoice currency. It works the margin at every spot rate in a range, exact to the paisa or centavo.</p></div>
+      <div class="feat"><h3>Breakeven rate</h3><p>The lowest rate at which the margin is not negative. It is rounded to four decimals in the cautious direction, so the printed rate never shows a profit that is not there.</p></div>
+      <div class="feat"><h3>Forward cover</h3><p>Enter the amount sold forward and the bank's all-in rate. Each row shows the margin with the cover and what the cover did compared with selling at that spot on the day.</p></div>
+      <div class="feat"><h3>Realisation deadline</h3><p>Each shipment gets its due date from a dated table of the Indian rules, keyed on export date and rupee settlement. Money received is replayed by date, so a part payment never reads as realised.</p></div>
+    </div>
+
+    <h2>Who it's for</h2>
+    <p>Small exporters of goods and services in <strong>India</strong> and the <strong>Philippines</strong> who quote in US dollars, euros or another foreign currency. It is for people who price on a thin margin and want to know how far the rate can move before the order loses money.</p>
+
+    <h2>A worked example (made up)</h2>
+    <p>These figures are invented to show the arithmetic. Do not copy them.</p>
+    <ul>
+      <li>An Indian exporter quotes <strong>USD 10,000.00</strong>. Costs paid in rupees come to <strong>INR 8,10,000.00</strong>, and an imported component costs <strong>USD 500.00</strong>.</li>
+      <li>With no cover, revenue at spot S is 10,000 × S and cost is 8,10,000 + 500 × S. The margin is zero at S = 8,10,000 ÷ 9,500 = 85.26315…, which the tool prints as <strong>85.2632</strong>.</li>
+      <li>At a spot rate of 83.0000 the margin is 8,30,000 − 8,51,500 = <strong>−INR 21,500.00</strong>, or −2.59% of revenue.</li>
+      <li>Sell <strong>USD 6,000.00</strong> forward at <strong>86.0000</strong>. At 83.0000 revenue becomes 5,16,000 + 4,000 × 83 = 8,48,000, so the margin is <strong>−INR 3,500.00</strong>. The cover did INR 18,000.00 better than selling at spot, since 6,000 × (86 − 83) = 18,000.</li>
+      <li>With the cover, breakeven is (8,10,000 − 5,16,000) ÷ 3,500 = <strong>84.0000</strong>.</li>
+    </ul>
+    <p>Lock in a forward below your unhedged breakeven and the cover <em>raises</em> your breakeven. The tool shows that too.</p>
+
+    <h2>The rules it implements</h2>
+    <h3>India: realising export value</h3>
+    <p>The <strong>Foreign Exchange Management (Export and Import of Goods and Services) Regulations, 2026 (FEMA 23(R)/2026-RB)</strong> came into force on 1 October 2026. Under them, the full export value is realised and repatriated within <strong>nine months</strong> from the date of shipment for goods, or from the invoice date for services. It is <strong>twelve months</strong> where the export is invoiced or settled in rupees. Goods sent to a warehouse abroad count from the date of sale. A project export follows the payment terms of its contract. Your bank can extend the period.</p>
+    <p>The January 2026 text said 15 and 18 months. The First Amendment of 22 September 2026 cut that back before it came into force, so many guides on the web are wrong. This tool never prints 15 or 18 months for an export dated on or after 1 October 2026. For exports dated from 1 January 2025 to 30 September 2026 it uses periods found in secondary sources only, marked as such on every shipment. Exports before 2025 are not in its data, and you enter your bank's date.</p>
+    <p>Export value unrealised for more than a year beyond the due date means further exports only against full advance or an irrevocable letter of credit. Such shipments are marked "caution".</p>
+    <h3>India: the services export declaration</h3>
+    <p>The <strong>Second Amendment (FEMA 23(R)/(2)/2026-RB, 2 November 2026)</strong> treats the EDF as filed once you give the bank the receipt information. That applies to a resident individual, and to others where the remittance is ₹10 lakh or less. Otherwise the EDF is due within 30 days from the end of the invoice month. One EDF may cover a month's service exports, services other than software may file on or before the payment date, and the bank can extend. The tool never asks for one EDF per invoice.</p>
+    <h3>Philippines</h3>
+    <p>The BSP <strong>Manual of Regulations on Foreign Exchange Transactions</strong> was read in its 2016 consolidation. Section 20 lets a resident use export receipts freely: sold for pesos, retained, or deposited in foreign currency accounts. It sets no period for bringing them in. Section 17 covers every export shipment by an Export Declaration. A Philippine shipment in this tool carries only the collection date you enter, and the BSP notes are marked <em>check current rules</em>, because the current manual could not be read when the tool was written.</p>
+
+    <h2>How to run it</h2>
+    <ol class="steps">
+      <li>Install Go 1.25 or later.</li>
+      <li>Clone the repository and build: <code>go build</code></li>
+      <li>Run <code>./export-fx-margin-realization-planner</code> and open <code>http://127.0.0.1:8080</code>.</li>
+    </ol>
+    <pre tabindex="0"><code>git clone https://github.com/sreenivas-sadhu-prabhakara/export-fx-margin-realization-planner
+cd export-fx-margin-realization-planner
+go build
+./export-fx-margin-realization-planner -addr 127.0.0.1:8080 -data ./my-shipments.json</code></pre>
+    <p>Your shipments are kept in one JSON file on your machine, readable only by your own user account. The tool makes no network request: there are no live rates, and you type every rate.</p>
+
+    <h2>What it does not do</h2>
+    <ul>
+      <li>It does not fetch exchange rates, and it does not price forward premiums, bank charges, or the cost of cancelling or rolling a forward contract.</li>
+      <li>It does not file anything with a bank, the RBI or the BSP. Its shipment list is your own plan, not the bank's EDPMS record.</li>
+      <li>It does not handle currencies with three decimal places (KWD, BHD, OMR).</li>
+      <li>It does not track packing or post-shipment credit due dates. Those come from your bank's sanction letter.</li>
+      <li>It makes no one compliant. Confirm every due date with your bank.</li>
+    </ul>
+
+    <p>Part of <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">Open MSME</a>, free tools for small businesses. MIT licensed.</p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span>No network access. No accounts.</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

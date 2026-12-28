@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Export FX Margin &amp; Realisation Planner · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Export FX Planner <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your shipments are stored"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Exporters · India and the Philippines</p>
+    <h1>Export FX margin and realisation planner</h1>
+    <p class="lede">A thin margin quoted in dollars can vanish when the rupee or peso moves. See your margin across a range of rates, the rate where it breaks even, and what a forward cover gains or costs. Then watch each shipment's deadline for bringing the money in.</p>
+    <div class="who">
+      <span class="pill">Small exporters pricing in foreign currency</span>
+      <span class="pill reg">FEMA 23(R)/2026-RB · BSP FX Manual</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <div class="siteline">
+    <div class="field">
+      <label for="market">You export from</label>
+      <select id="market">
+        <option value="IN">India (home currency INR)</option>
+        <option value="PH">the Philippines (home currency PHP)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="asof">As of <span class="hint">today, or another day</span></label>
+      <div class="inp"><input type="date" id="asof"></div>
+    </div>
+  </div>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="margin" aria-pressed="true">Margin across rates</button>
+    <button type="button" data-tab="shipments" aria-pressed="false">Shipments and deadlines</button>
+    <button type="button" data-tab="add" aria-pressed="false">Add or edit a shipment</button>
+    <button type="button" data-tab="rules" aria-pressed="false">Rules and data</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── margin ───────── -->
+  <section class="card panel" id="panel-margin">
+    <h2>What is this price worth at each exchange rate?</h2>
+    <p class="hint">Rates are <strong><span class="home-ccy">INR</span> per one unit</strong> of the invoice currency, to four decimals. If your bank quotes per 100 units (common for JPY), divide by 100 first. Amounts take a comma only as a thousands separator: 1,00,000 or 100,000.</p>
+    <form id="plan-form" autocomplete="off">
+      <div class="row2">
+        <div class="field">
+          <label for="pl-ccy">Invoice currency</label>
+          <div class="inp"><input type="text" id="pl-ccy" maxlength="3" placeholder="USD" required></div>
+        </div>
+        <div class="field">
+          <label for="pl-price">Price the buyer pays <span class="hint">in the invoice currency</span></label>
+          <div class="inp"><input type="text" inputmode="decimal" id="pl-price" placeholder="10,000.00" required></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="pl-home">Your costs paid in <span class="home-ccy">INR</span> <span class="hint">making, packing, local freight</span></label>
+          <div class="inp"><input type="text" inputmode="decimal" id="pl-home" placeholder="8,10,000.00"></div>
+        </div>
+        <div class="field">
+          <label for="pl-foreign">Your costs paid in the invoice currency <span class="hint">imported inputs, freight billed in USD</span></label>
+          <div class="inp"><input type="text" inputmode="decimal" id="pl-foreign" placeholder="0"></div>
+        </div>
+      </div>
+      <h3 class="sub">Forward cover <span class="hint">optional</span></h3>
+      <div class="row2">
+        <div class="field">
+          <label for="pl-cover">Amount sold forward <span class="hint">in the invoice currency, up to the price</span></label>
+          <div class="inp"><input type="text" inputmode="decimal" id="pl-cover" placeholder="6,000.00"></div>
+        </div>
+        <div class="field">
+          <label for="pl-fwd">Forward rate the bank quoted <span class="hint">all-in, after its margin</span></label>
+          <div class="inp"><input type="text" inputmode="decimal" id="pl-fwd" placeholder="86.0000"></div>
+        </div>
+      </div>
+      <h3 class="sub">Range of spot rates on the day the buyer pays</h3>
+      <div class="row3">
+        <div class="field">
+          <label for="pl-from">From</label>
+          <div class="inp"><input type="text" inputmode="decimal" id="pl-from" placeholder="80.0000" required></div>
+        </div>
+        <div class="field">
+          <label for="pl-to">To</label>
+          <div class="inp"><input type="text" inputmode="decimal" id="pl-to" placeholder="88.0000" required></div>
+        </div>
+        <div class="field">
+          <label for="pl-step">Step</label>
+          <div class="inp"><input type="text" inputmode="decimal" id="pl-step" placeholder="0.5000" required></div>
+        </div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Work out the margin</button>
+        <button class="btn ghost" type="button" id="plan-print">Print it</button>
+      </div>
+    </form>
+    <div id="plan-body"></div>
+    <p class="note">Every figure is exact to the paisa or centavo: revenue and cost are each rounded half away from zero, and the margin is their difference. Breakeven rates are rounded to four decimals in the direction that keeps the margin at or above zero at the rate printed. Costs paid in the invoice currency are taken as bought at the same spot rate. Bank charges, a late payment that outlasts the forward contract, and the cost of cancelling or rolling a forward are not in these figures: ask your bank for those terms.</p>
+  </section>
+
+  <!-- ───────── shipments ───────── -->
+  <section class="card panel" id="panel-shipments" hidden>
+    <h2>Shipments, the ones that need you first</h2>
+    <div class="counts" id="counts"></div>
+    <div id="ship-list"></div>
+    <p class="empty" id="ship-empty" hidden>No shipments entered yet, so there is nothing here to call on time or late. Add one under "Add or edit a shipment".</p>
+    <p class="note">This is your own planning list, not the bank's record. In India the bank's EDPMS entry is what counts: compare against it. A shipment with no due date is shown amber, never as fine. "Due soon" means within <span id="soon-days">30</span> days, which is this tool's convention.</p>
+    <div class="btnrow">
+      <button class="btn ghost" type="button" id="ship-print">Print the list</button>
+    </div>
+  </section>
+
+  <!-- ───────── add / edit ───────── -->
+  <section class="card panel" id="panel-add" hidden>
+    <h2 id="add-title">Add a shipment</h2>
+    <form id="ship-form" autocomplete="off">
+      <input type="hidden" id="s-id">
+      <div class="row2">
+        <div class="field">
+          <label for="s-ref">Reference <span class="hint">shipping bill or invoice number</span></label>
+          <div class="inp"><input type="text" id="s-ref" required placeholder="SB 1234567"></div>
+        </div>
+        <div class="field">
+          <label for="s-buyer">Buyer <span class="hint">optional</span></label>
+          <div class="inp"><input type="text" id="s-buyer"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="s-kind">What was exported</label>
+        <select id="s-kind">
+          <option value="goods">Goods, shipped to the buyer (counts from the shipment date)</option>
+          <option value="services">Services (counts from the invoice date)</option>
+          <option value="warehouse">Goods sent to a warehouse abroad (counts from the date of sale)</option>
+          <option value="project">A project export (follows the contract)</option>
+        </select>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="s-ccy">Invoice currency</label>
+          <div class="inp"><input type="text" id="s-ccy" maxlength="3" required placeholder="USD"></div>
+        </div>
+        <div class="field">
+          <label for="s-value">Full export value <span class="hint">in the invoice currency</span></label>
+          <div class="inp"><input type="text" inputmode="decimal" id="s-value" required placeholder="25,000.00"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="s-date" id="s-date-label">Shipment date</label>
+          <div class="inp"><input type="date" id="s-date" required></div>
+        </div>
+        <div class="field" id="s-sale-field" hidden>
+          <label for="s-sale">Date sold from the warehouse <span class="hint">leave empty until sold</span></label>
+          <div class="inp"><input type="date" id="s-sale"></div>
+        </div>
+      </div>
+      <div class="toggles" id="s-inr-wrap">
+        <label for="s-inr"><input type="checkbox" id="s-inr"> Invoiced or settled in Indian rupees</label>
+      </div>
+      <div class="row2">
+        <div class="field" id="s-own-field">
+          <label for="s-own" id="s-own-label">Due date <span class="hint">only where the rules give none</span></label>
+          <div class="inp"><input type="date" id="s-own"></div>
+        </div>
+        <div class="field">
+          <label for="s-ext">Bank extended the due date to <span class="hint">optional</span></label>
+          <div class="inp"><input type="date" id="s-ext"></div>
+        </div>
+      </div>
+      <div class="toggles">
+        <label for="s-paper"><input type="checkbox" id="s-paper"> <span id="s-paper-label">Paperwork done (you mark this yourself)</span></label>
+      </div>
+      <div class="field">
+        <label for="s-notes">Notes <span class="hint">optional</span></label>
+        <div class="inp"><input type="text" id="s-notes"></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save this shipment</button>
+        <button class="btn ghost" type="button" id="s-clear">Clear the form</button>
+      </div>
+    </form>
+
+    <div id="receipts-box" hidden>
+      <h3 class="sub">Money received against this shipment</h3>
+      <p class="hint">Enter what the bank's realisation advice shows, in the invoice currency. A receipt dated after today is refused.</p>
+      <ul class="receipts" id="receipt-list"></ul>
+      <div class="row3">
+        <div class="field">
+          <label for="r-on">Received on</label>
+          <div class="inp"><input type="date" id="r-on"></div>
+        </div>
+        <div class="field">
+          <label for="r-amt">Amount</label>
+          <div class="inp"><input type="text" inputmode="decimal" id="r-amt" placeholder="10,000.00"></div>
+        </div>
+        <div class="field">
+          <label for="r-note">Note <span class="hint">optional</span></label>
+          <div class="inp"><input type="text" id="r-note"></div>
+        </div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="button" id="r-add">Record this receipt</button>
+        <button class="btn ghost danger" type="button" id="s-delete">Delete this shipment</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── rules ───────── -->
+  <section class="card panel" id="panel-rules" hidden>
+    <h2>The rules behind every date</h2>
+    <h3 class="sub">India: realisation period by export date</h3>
+    <p class="hint">An export is realised when its full value is brought in. The period counts from the shipment date for goods, the invoice date for services, and the date of sale for goods sent to a warehouse abroad. A project export follows its contract. Your bank can extend the period. Dates are counted to the same day-number months later, clamped to the end of a shorter month. Aim to be paid before the date, not on it.</p>
+    <div class="tablewrap" tabindex="0">
+      <table class="breakdown rules" id="rules-table">
+        <thead><tr><th>Export dated</th><th class="num">Months</th><th class="num">If in INR</th><th>Rule</th><th>Source</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note">Rows marked <strong>secondary source</strong> were not read in the RBI's own text: confirm those due dates with your bank. Exports dated before the first row are not in this tool's data. You enter the due date your bank gives you. Figures checked on <span id="checked-on"></span>.</p>
+    <h3 class="sub">India: services export declaration (EDF)</h3>
+    <p class="hint">Under the 2026 regulations as amended on 2 November 2026, the EDF for services is treated as filed once you give the bank the receipt information if you are a resident individual, or if the remittance is ₹10 lakh or less. Otherwise it is due within 30 days from the end of the invoice month, one EDF may cover a month's service exports, services other than software may file on or before the payment date, and the bank can extend. This tool never asks for one EDF per invoice.</p>
+    <div class="toggles">
+      <label for="resident"><input type="checkbox" id="resident"> I export as a resident individual (not a firm or company)</label>
+    </div>
+    <h3 class="sub">India: unrealised for more than a year</h3>
+    <p class="hint">Export value unrealised for more than one year beyond its due date means further exports only against full advance or an irrevocable letter of credit. Such shipments are marked "caution".</p>
+    <h3 class="sub">Philippines</h3>
+    <p class="hint" id="ph-rule"></p>
+    <p class="note">Check current rules. The BSP manual read for this tool is the 2016 consolidation. It lets a resident use export receipts freely and sets no period for bringing them in. Each shipment is covered by an Export Declaration, and the bank asks for a copy when payment goes through it. The current manual on bsp.gov.ph could not be read when this tool was written. So a Philippine shipment carries only the collection date you enter, from your contract or bank.</p>
+    <h3 class="sub">Your business</h3>
+    <div class="field">
+      <label for="business">Business name <span class="hint">optional, printed on the list</span></label>
+      <div class="inp"><input type="text" id="business"></div>
+    </div>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="settings-save">Save</button>
+    </div>
+    <h3 class="sub">Where your data lives</h3>
+    <p class="hint">Everything is in one JSON file on this machine, readable only by your own user account. Back it up by copying the file. This tool makes no network request of any kind: there are no live rates, and you type every rate yourself.</p>
+    <pre tabindex="0" id="data-file-full"></pre>
+    <h3 class="sub">Related Open MSME tools</h3>
+    <p class="hint">Copy these addresses into your own browser. This tool does not open them.</p>
+    <pre tabindex="0">Export Price Builder (EXW to DDP)
+  https://sreenivas-sadhu-prabhakara.github.io/export-price-builder/
+Export Proceeds Radar (EDPMS/eBRC)
+  https://sreenivas-sadhu-prabhakara.github.io/export-proceeds-radar-edpms-ebrc/
+LC Discrepancy Pre-Checker (UCP 600)
+  https://sreenivas-sadhu-prabhakara.github.io/lc-discrepancy-pre-checker-ucp/</pre>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span>No network access. No accounts. Your shipments stay on this machine.</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

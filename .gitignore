@@ -1,0 +1,11 @@
+# the built binary
+/export-fx-margin-realization-planner
+/export-fx-margin-realization-planner.exe
+
+# your shipments: never commit them
+*-data.json
+*-data.json.tmp-*
+
+.tmp/
+.DS_Store
+*.swp
